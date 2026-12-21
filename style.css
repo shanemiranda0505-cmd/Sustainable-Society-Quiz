@@ -1,0 +1,28 @@
+body {
+  background-color: lightblue;
+  
+}
+.container{
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	translate: -50% -50%;
+	margin: auto;
+	height:500px;
+	width:300px;
+	display:grid;
+	border:solid;
+	grid-template-columns: 1fr 1fr;
+	grid-template-rows: 2fr 1fr 1fr;
+	column-gap: 10px;
+	row-gap:25px;
+	text-align:center;
+}
+.AnswerItems{
+	border:solid;
+	
+}
+#QuestionScreen{
+	grid-column-start: 1;
+	grid-column-end: 3;
+}
