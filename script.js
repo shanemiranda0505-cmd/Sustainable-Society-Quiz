@@ -1,4 +1,9 @@
 let QuizStart = false;
+let score = 0
+const TOTAL_TIME = 10;
+let timeLeft = TOTAL_TIME;
+let timerId = null;
+
 
 const Questions = 
 [
@@ -21,7 +26,7 @@ let CurrentQuestion = 0;
 
 function QuestionPicker(){
 	let x = Math.floor(Math.random() * 3);
-	for(let i = 0; i < OldQuestion.lenght;  i++){
+	for(let i = 0; i < OldQuestion.length;  i++){
 		if (x == OldQuestion[i]){
 			x = Math.floor(Math.random() * 3);
 		}
@@ -30,6 +35,7 @@ function QuestionPicker(){
 	ShowQuestion(x);
 	CurrentQuestion = x;
 	console.log(CurrentQuestion);
+	startTimer();
 }
 
 function ShowQuestion(x){
@@ -58,12 +64,56 @@ function ChoosenAnswer(x){
 };
 
 function CorrectAnswer(){
-	document.getElementById("QuestionScreen").innerText = "you got it right"
-	setTimeout(QuestionPicker, 1000);
+	document.getElementById("QuestionScreen").innerText = "you got it right";
+	let timebonus = timeLeft * 100;
+	console.log(timebonus);
+	score = score + 200 + timebonus;
+	StopOrNext();
 	
 }
 
 function WrongAnswer(x){
-	document.getElementById("QuestionScreen").innerText = Answers[CurrentQuestion][x+1]
-	setTimeout(QuestionPicker, 1000);
+	document.getElementById("QuestionScreen").innerText = Answers[CurrentQuestion][x+1];
+	StopOrNext();
 }
+
+function StopOrNext(){
+	if(OldQuestion.length < 3){
+		setTimeout(QuestionPicker, 1500);
+	}
+	else{
+		QuizEnd();
+	}
+}
+
+function QuizEnd(){
+	document.getElementById("QuestionScreen").innerText = "Your score:" + score;
+}
+
+function startTimer() {
+	clearInterval(timerId);
+	timeLeft = TOTAL_TIME;
+	//updateTimerDisplay();
+
+	timerId = setInterval(() => {
+		timeLeft = Math.max(0, Number((timeLeft - 0.1).toFixed(1)));
+		//updateTimerDisplay();
+
+		if (timeLeft === 0) {
+			clearInterval(timerId);
+			handleTimeout();
+		}
+	}, 100);
+}
+
+function handleTimeout(){
+	document.getElementById("QuestionScreen").innerText = "Sorry out of time";
+	StopOrNext();
+}
+
+/*function updateTimerDisplay() {
+	const timerEl = document.getElementById("TimerScreen");
+	if (timerEl) {
+		timerEl.innerText = `Time: ${Math.ceil(timeLeft)}s`;
+	}
+}*/
