@@ -21,7 +21,7 @@ const Questions =
 	["10","Which practice can reduce energy consumption when using a laptop?","Keeping it on overnight","Keeping maximum brightness all the time","Lowering screen brightness when appropriate","Leaving unnecessary applications running"],
 	["11","What is one environmental benefit of using solar energy?","It reduces dependence on fossil fuels","It produces more air pollution","It increases fossil fuel consumption","It creates more plastic waste"],
 	["12","Why should we avoid leaving electrical appliances on standby unnecessarily?","They produce clean energy","They save more electricity","They may still consume electricity","They improve air quality"],
-	["13","Which of these is an example of reusing an item?","Throwing away an old container",". Burning used paper","Buying a new plastic bottle every day","Using an old jar to store stationery"],
+	["13","Which of these is an example of reusing an item?","Throwing away an old container","Burning used paper","Buying a new plastic bottle every day","Using an old jar to store stationery"],
 	["14","What is the correct way to manage food waste?","Mix it with recyclable paper","Throw it into drains","Burn it in an open area","Compost suitable food scraps"],
 	["15","Which material generally takes a long time to decompose naturally?","Plastic bottle","Banana peel","Paper","Vegetable scraps"],
 	["16","What is the benefit of using digital notes instead of printing everything?","It increases paper waste","It increases electricity waste in every case","It reduces paper consumption","It creates more plastic waste"],
@@ -62,11 +62,16 @@ function QuestionPicker(){
 	while (OldQuestion.includes(x)) {
 		x = Math.floor(Math.random() * Questions.length);
 	}
+	document.getElementById("but1").disabled = false;
+	document.getElementById("but2").disabled = false;
+	document.getElementById("but3").disabled = false;
+	document.getElementById("but4").disabled = false;
 	OldQuestion.push(x);
 	ShowQuestion(x);
 	CurrentQuestion = x;
 	console.log(CurrentQuestion);
 	startTimer();
+	
 }
 
 function ShowQuestion(x){
@@ -97,7 +102,7 @@ function ChoosenAnswer(x){
 function CorrectAnswer(){
 	document.getElementById("QuestionScreen").innerText = "you got it right";
 	let timebonus = timeLeft * 100;
-	console.log(timebonus);
+	//console.log(timebonus);
 	score = score + 200 + timebonus;
 	StopOrNext();
 	
@@ -109,7 +114,11 @@ function WrongAnswer(x){
 }
 
 function StopOrNext(){
-	if(OldQuestion.length < 3){
+	if(OldQuestion.length < 10){
+		document.getElementById("but1").disabled = true;
+		document.getElementById("but2").disabled = true;
+		document.getElementById("but3").disabled = true;
+		document.getElementById("but4").disabled = true;
 		setTimeout(QuestionPicker, 1500);
 	}
 	else{
@@ -119,6 +128,10 @@ function StopOrNext(){
 
 function QuizEnd(){
 	document.getElementById("QuestionScreen").innerText = "Your score:" + score;
+	document.getElementById("but1").disabled = true;
+	document.getElementById("but2").disabled = true;
+	document.getElementById("but3").disabled = true;
+	document.getElementById("but4").disabled = true;
 }
 
 function startTimer() {
